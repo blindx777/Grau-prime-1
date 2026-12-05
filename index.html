@@ -1,58 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="theme-color" content="#09090b" />
-  <title>Grau Prime — Moto &amp; Carro</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#09090b">
+  <title>Grau Prime</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09090b;font-family:Arial,sans-serif;color:#fff}canvas{display:block;width:100%;height:100%;touch-action:none}
+    .screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72))}.hidden{display:none!important}
+    h1{margin:0;font-size:clamp(56px,12vw,120px);line-height:.75;transform:skew(-8deg);text-shadow:7px 7px 0 #111}h1 span{color:#ffe900}
+    .sub{letter-spacing:10px;margin:24px 0}.cars{display:flex;gap:12px;margin:8px 0 20px}.car{width:145px;height:155px;border:2px solid #333;border-radius:16px;background:rgba(20,20,24,.92);color:#fff;cursor:pointer}.car.active{border-color:#ffe900}.car b{display:block;font-size:20px}.car small{color:#aaa}.emoji{display:block;font-size:58px;margin:12px}
+    .play{width:250px;height:58px;border:0;border-radius:8px;background:#ffe900;color:#111;font-weight:900;font-size:21px;cursor:pointer;box-shadow:0 7px 0 #aaa000}.play:active{transform:translateY(5px);box-shadow:0 2px 0 #aaa000}
+    .hud{position:fixed;z-index:5;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;pointer-events:none}.hud strong{display:block;font-size:30px}.hud span{font-size:10px;color:#bbb}
+    .controls{position:fixed;z-index:8;left:14px;right:14px;bottom:18px;display:flex;justify-content:space-between;pointer-events:none}.control{pointer-events:auto;width:74px;height:74px;border:2px solid #777;border-radius:50%;background:rgba(10,10,12,.7);color:#fff;font-size:26px}.wheelie{width:88px;height:88px;border-color:#ffe900;color:#ffe900;font-size:16px;font-weight:900}.control:active{background:#ffe900;color:#111}
+  </style>
 </head>
 <body>
-  <canvas id="game" aria-label="Jogo de grau"></canvas>
-
-  <div id="hud" class="hud hidden">
-    <div class="brand">GRAU <b>PRIME</b></div>
-    <div class="score-box"><span>PONTOS</span><strong id="score">0</strong></div>
-    <div class="combo-box"><span>COMBO</span><strong id="combo">x1.0</strong></div>
-  </div>
-
-  <div id="menu" class="menu">
-    <div class="logo"><span>GRAU</span><strong>PRIME</strong></div>
-    <p class="tagline">MOTO &amp; CARRO</p>
-
-    <div class="vehicle-select">
-      <button class="vehicle active" data-vehicle="moto">
-        <span class="vehicle-art moto-art">🏍️</span>
-        <b>MOTO</b>
-        <small>Ágil • 300cc</small>
-      </button>
-      <button class="vehicle" data-vehicle="carro">
-        <span class="vehicle-art car-art">🚗</span>
-        <b>CARRO</b>
-        <small>Estável • 2.0 Turbo</small>
-      </button>
+  <canvas id="game"></canvas>
+  <div id="hud" class="hud hidden"><div>GRAU <b style="color:#ffe900">PRIME</b></div><div style="text-align:right"><span>PONTOS</span><strong id="score">0</strong></div></div>
+  <div id="menu" class="screen">
+    <h1>GRAU<br><span>PRIME</span></h1><div class="sub">MOTO &amp; CARRO</div>
+    <div class="cars">
+      <button class="car active" data-vehicle="moto"><span class="emoji">🏍️</span><b>MOTO</b><small>Ágil • 300cc</small></button>
+      <button class="car" data-vehicle="carro"><span class="emoji">🚗</span><b>CARRO</b><small>Estável • Turbo</small></button>
     </div>
-
-    <button id="start" class="start">JOGAR</button>
-    <div class="controls">
-      <span>⌨️ ← → ou A D</span>
-      <span>🚀 ↑ ou W para grau</span>
-    </div>
+    <button id="start" class="play">JOGAR</button>
   </div>
-
-  <div id="gameover" class="gameover hidden">
-    <p>TOMBOU!</p>
-    <strong id="finalScore">0</strong>
-    <span>PONTOS</span>
-    <button id="restart">JOGAR NOVAMENTE</button>
-  </div>
-
-  <div id="mobileControls" class="mobile-controls hidden">
-    <button id="leftBtn" class="control left" aria-label="Virar para esquerda">←</button>
-    <button id="wheelieBtn" class="control wheelie" aria-label="Dar grau">GRAU</button>
-    <button id="rightBtn" class="control right" aria-label="Virar para direita">→</button>
-  </div>
-
+  <div id="gameover" class="screen hidden"><h2 style="font-size:55px;color:#ff4b4b;margin:0">TOMBOU!</h2><strong id="finalScore" style="font-size:80px;color:#ffe900">0</strong><button id="restart" class="play" style="margin-top:25px">JOGAR NOVAMENTE</button></div>
+  <div id="mobileControls" class="controls hidden"><button id="left" class="control">←</button><button id="wheelie" class="control wheelie">GRAU</button><button id="right" class="control">→</button></div>
   <script src="game.js"></script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Grau Prime — Moto &amp; Carro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="Jogo de grau"></canvas>
+
+  <div id="hud" class="hud hidden">
+    <div class="brand">GRAU <b>PRIME</b></div>
+    <div class="score-box"><span>PONTOS</span><strong id="score">0</strong></div>
+    <div class="combo-box"><span>COMBO</span><strong id="combo">x1.0</strong></div>
+  </div>
+
+  <div id="menu" class="menu">
+    <div class="logo"><span>GRAU</span><strong>PRIME</strong></div>
+    <p class="tagline">MOTO &amp; CARRO</p>
+
+    <div class="vehicle-select">
+      <button class="vehicle active" data-vehicle="moto">
+        <span class="vehicle-art moto-art">🏍️</span>
+        <b>MOTO</b>
+        <small>Ágil • 300cc</small>
+      </button>
+      <button class="vehicle" data-vehicle="carro">
+        <span class="vehicle-art car-art">🚗</span>
+        <b>CARRO</b>
+        <small>Estável • 2.0 Turbo</small>
+      </button>
+    </div>
+
+    <button id="start" class="start">JOGAR</button>
+    <div class="controls">
+      <span>⌨️ ← → ou A D</span>
+      <span>🚀 ↑ ou W para grau</span>
+    </div>
+  </div>
+
+  <div id="gameover" class="gameover hidden">
+    <p>TOMBOU!</p>
+    <strong id="finalScore">0</strong>
+    <span>PONTOS</span>
+    <button id="restart">JOGAR NOVAMENTE</button>
+  </div>
+
+  <div id="mobileControls" class="mobile-controls hidden">
+    <button id="leftBtn" class="control left" aria-label="Virar para esquerda">←</button>
+    <button id="wheelieBtn" class="control wheelie" aria-label="Dar grau">GRAU</button>
+    <button id="rightBtn" class="control right" aria-label="Virar para direita">→</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
